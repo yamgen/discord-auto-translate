@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord Auto Translate</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../../icons/icon48.png" alt="" width="24" height="24" />
+        <div>
+          <h1 class="brand-title">Discord Auto Translate</h1>
+          <p class="brand-sub">Reactクラッシュ回避・自動並記翻訳</p>
+        </div>
+      </div>
+      <label class="switch" title="自動翻訳のON/OFF">
+        <input type="checkbox" id="masterEnabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card context-card" id="contextSection">
+      <div class="context-header">
+        <div class="context-info">
+          <div class="context-channel" id="contextChannel">Discordタブを検出中...</div>
+          <div class="context-guild" id="contextGuild"></div>
+        </div>
+        <span class="status-pill" id="contextStatusPill">--</span>
+      </div>
+      <div class="context-actions" id="contextActions" hidden>
+        <button type="button" class="btn btn-primary" id="toggleChannelBtn">このチャンネルを切替</button>
+        <button type="button" class="btn btn-secondary" id="toggleGuildBtn">サーバー全体</button>
+        <button type="button" class="btn btn-ghost" id="retranslateBtn" title="この画面のメッセージを再翻訳">↻</button>
+      </div>
+      <p class="hint" id="contextHint" hidden>Discordのチャンネル画面を開くと、チャンネル・サーバー別のON/OFFをここで切り替えられます。</p>
+    </section>
+
+    <section class="card">
+      <div class="field">
+        <label class="field-label" for="targetLang">翻訳先の言語</label>
+        <select id="targetLang" class="select"></select>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="engineMode">翻訳エンジン（APIキー不要）</label>
+        <select id="engineMode" class="select">
+          <option value="auto">自動（Chrome内蔵翻訳 → Google翻訳）</option>
+          <option value="google">Google翻訳のみ</option>
+          <option value="chrome">Chrome内蔵翻訳のみ（オフライン）</option>
+        </select>
+        <p class="hint" id="engineStatusHint"></p>
+      </div>
+
+      <div class="field">
+        <span class="field-label">チャンネル適用モード</span>
+        <div class="segmented" role="radiogroup" aria-label="チャンネル適用モード">
+          <button type="button" class="seg-btn" data-filter-mode="blacklist" id="modeBlacklistBtn">
+            全チャンネル有効
+          </button>
+          <button type="button" class="seg-btn" data-filter-mode="whitelist" id="modeWhitelistBtn">
+            許可のみ有効
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">表示・保護オプション</h2>
+      <label class="checkbox-row">
+        <input type="checkbox" id="protectBrowserTranslate" />
+        <span>ブラウザ標準翻訳の誤作動・クラッシュを防止（推奨）</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="skipCodeBlocks" />
+        <span>コードブロック（```）を翻訳から除外</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="showSourceLang" />
+        <span>元の言語ラベルを表示（例: EN → JA）</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="showEngineBadge" />
+        <span>使用エンジンを表示（Google / Local）</span>
+      </label>
+    </section>
+
+    <section class="card" id="rulesSection" hidden>
+      <h2 class="section-title" id="rulesTitle">個別ルール</h2>
+      <ul class="rule-list" id="rulesList"></ul>
+    </section>
+
+    <footer class="footer">
+      <span class="cache-info" id="cacheInfo">キャッシュ: -- 件</span>
+      <button type="button" class="btn-link" id="clearCacheBtn">キャッシュをクリア</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

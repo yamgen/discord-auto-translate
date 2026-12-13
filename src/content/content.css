@@ -1,0 +1,121 @@
+/* Discord Auto Translate - injected sibling translation block styles */
+
+.dat-translation {
+  display: block;
+  margin: 4px 0 2px 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--brand-500, #5865f2);
+  border-radius: 0 6px 6px 0;
+  background-color: var(--background-secondary, rgba(88, 101, 242, 0.08));
+  color: var(--text-normal, #dbdee1);
+  font-size: 0.94em;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  user-select: text;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.dat-translation.dat-state-loading {
+  border-left-color: var(--text-muted, #949ba4);
+  opacity: 0.72;
+  padding: 4px 10px;
+}
+
+.dat-loading-text {
+  font-size: 0.85em;
+  color: var(--text-muted, #949ba4);
+}
+
+.dat-translation-text {
+  margin: 0;
+  padding: 0;
+}
+
+.dat-translation-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--text-muted, #949ba4);
+  user-select: none;
+}
+
+.dat-meta-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dat-lang-badge,
+.dat-engine-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background-color: var(--background-tertiary, rgba(0, 0, 0, 0.16));
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.dat-meta-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.dat-translation:hover .dat-meta-actions {
+  opacity: 1;
+}
+
+.dat-action-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #949ba4);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.dat-action-btn:hover {
+  background-color: var(--background-modifier-hover, rgba(255, 255, 255, 0.08));
+  color: var(--text-normal, #f2f3f5);
+}
+
+.dat-translation.dat-state-error {
+  border-left-color: var(--status-danger, #da373c);
+  background-color: rgba(218, 55, 60, 0.1);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85em;
+}
+
+.dat-error-text {
+  color: var(--text-danger, #f28b82);
+}
+
+.dat-error-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: var(--text-normal, #dbdee1);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.dat-error-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

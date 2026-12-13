@@ -1,0 +1,9 @@
+{
+  "name": "discord-auto-translate",
+  "version": "1.0.0",
+  "description": "Chrome extension that automatically translates Discord messages without breaking React DOM.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
